@@ -20,6 +20,16 @@ export default function ContactPage() {
         Questions about a coupon, a store on PawCoupons, or a correction? Send us
         a message — we read every one and reply as soon as we can.
       </p>
+      <p className="mt-2 text-slate-600">
+        Prefer email? Write to us at{" "}
+        <a
+          href="mailto:contact@pawcoupons.com"
+          className="font-semibold text-brand-700 underline"
+        >
+          contact@pawcoupons.com
+        </a>
+        .
+      </p>
 
       {sent ? (
         <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
