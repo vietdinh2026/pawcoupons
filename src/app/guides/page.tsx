@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GUIDES } from "@/lib/guides";
+import { getSortedGuides } from "@/lib/guides";
 
 export const metadata: Metadata = {
   title: "Savings Guides",
@@ -60,7 +60,7 @@ export default function GuidesPage() {
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {GUIDES.map((g) => (
+        {getSortedGuides().map((g) => (
           <Link
             key={g.slug}
             href={`/guides/${g.slug}`}
