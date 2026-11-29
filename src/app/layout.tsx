@@ -31,6 +31,9 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description: defaultDescription,
   },
+  other: {
+    "fo-verify": "64944693-560e-4e5f-ba42-3561c06ba6af",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
