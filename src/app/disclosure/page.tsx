@@ -17,7 +17,7 @@ export default function DisclosurePage() {
         </p>
         <p>
           We are in the process of applying to affiliate networks and
-          programs (including ShareASale, Commission Junction (CJ), Impact,
+          programs (including Commission Junction (CJ), Impact,
           Rakuten Advertising, Awin and Amazon Associates). Once a program
           approves us, some links may become affiliate links, which means we
           may earn a commission if you click a link and make a purchase —{" "}
