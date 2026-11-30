@@ -104,7 +104,7 @@ export default async function Home({
 
   const baseUrl = normalizeBaseUrl(process.env.NEXT_PUBLIC_SITE_URL);
   const checkedDate = formatCurrentCheckedDate();
-  const latestGuides = getSortedGuides().slice(0, 3);
+  const latestGuides = getSortedGuides().slice(0, 9);
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
@@ -164,20 +164,20 @@ export default async function Home({
 
       {/* Real offers banner */}
       <div className="flex items-start gap-3 rounded-2xl border border-brand-200/80 bg-brand-50/70 px-4 py-3 text-sm leading-relaxed text-slate-800 sm:px-5 sm:py-3.5">
-  <span
-    aria-hidden="true"
-    className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500"
-  />
-  <p>
-    <strong className="font-semibold text-slate-900">
-      Real offers, checked {checkedDate}:
-    </strong>{" "}
-    every coupon below is a current public offer from the store — no sample
-    codes. Offers expire fast and some only work for new customers or members,
-    so if one doesn&apos;t work, please report it with the &ldquo;Report broken
-    code&rdquo; link on the coupon.
-  </p>
-</div>
+        <span
+          aria-hidden="true"
+          className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500"
+        />
+        <p>
+          <strong className="font-semibold text-slate-900">
+            Real offers, checked {checkedDate}:
+          </strong>{" "}
+          every coupon below is a current public offer from the store — no sample
+          codes. Offers expire fast and some only work for new customers or members,
+          so if one doesn&apos;t work, please report it with the &ldquo;Report broken
+          code&rdquo; link on the coupon.
+        </p>
+      </div>
 
       {/* Popular stores */}
       {popularStores.length > 0 && (
@@ -250,12 +250,12 @@ export default async function Home({
         <CouponBoard coupons={coupons} votes={votes} />
       </div>
 
-      {/* Savings guides */}
+      {/* Latest guides */}
       <section className="rounded-3xl border border-slate-200 bg-slate-50/80 p-6 shadow-sm sm:p-8">
         <div className="flex items-baseline justify-between gap-4">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
-              Savings guides
+              Latest guides
             </h2>
             <p className="mt-1 text-sm text-slate-600">
               Practical tips for saving on pet food, pharmacy, toys and more.
