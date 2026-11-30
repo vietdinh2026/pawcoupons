@@ -1,11 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import CouponCard from "./CouponCard";
 import type { Coupon, VoteCounts } from "@/lib/types";
 import { PET_CATEGORIES } from "@/lib/types";
 
 type SortKey = "newest" | "expiry" | "discount";
+
+// How many coupons to show before the "Load more" button appears.
+const PAGE_SIZE = 18;
 
 export default function CouponBoard({
   coupons,
@@ -20,6 +23,7 @@ export default function CouponBoard({
   const [petCategory, setPetCategory] = useState("all");
   const [store, setStore] = useState(initialStore ?? "All");
   const [sort, setSort] = useState<SortKey>("discount");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const stores = useMemo(
     () =>
@@ -53,6 +57,17 @@ export default function CouponBoard({
     }
     return list;
   }, [coupons, query, petCategory, store, sort]);
+
+  // Any filter/sort/search change starts over from the first page.
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [query, petCategory, store, sort]);
+
+  const visible = filtered.slice(0, visibleCount);
+  const remaining = filtered.length - visible.length;
+
+  const filtering =
+    query || petCategory !== "all" || store !== "All";
 
   return (
     <div>
@@ -104,8 +119,10 @@ export default function CouponBoard({
       </div>
 
       <p className="mt-5 text-sm text-slate-500">
-        {filtered.length} coupon{filtered.length === 1 ? "" : "s"}
-        {query || petCategory !== "all" || store !== "All" ? " matching your filters" : " available"}
+        {remaining > 0
+          ? `Showing ${visible.length} of ${filtered.length} coupons`
+          : `${filtered.length} coupon${filtered.length === 1 ? "" : "s"}`}
+        {remaining <= 0 && (filtering ? " matching your filters" : " available")}
       </p>
 
       {filtered.length === 0 ? (
@@ -116,11 +133,23 @@ export default function CouponBoard({
           </p>
         </div>
       ) : (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((c) => (
-            <CouponCard key={c.id} coupon={c} votes={votes[c.id] ?? { up: 0, down: 0 }} />
-          ))}
-        </div>
+        <>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((c) => (
+              <CouponCard key={c.id} coupon={c} votes={votes[c.id] ?? { up: 0, down: 0 }} />
+            ))}
+          </div>
+          {remaining > 0 && (
+            <div className="mt-6 text-center">
+              <button
+                onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+                className="rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700"
+              >
+                Load more coupons ({remaining} more)
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
