@@ -14,13 +14,19 @@ export default function CouponBoard({
   coupons,
   votes,
   initialStore,
+  initialPetCategory,
+  lockPetCategory,
 }: {
   coupons: Coupon[];
   votes: VoteCounts;
   initialStore?: string;
+  /** Pet category slug to start filtered on (category pages). */
+  initialPetCategory?: string;
+  /** When true, the pet-category chip row is hidden (you are already on that category's page). */
+  lockPetCategory?: boolean;
 }) {
   const [query, setQuery] = useState("");
-  const [petCategory, setPetCategory] = useState("all");
+  const [petCategory, setPetCategory] = useState(initialPetCategory ?? "all");
   const [store, setStore] = useState(initialStore ?? "All");
   const [sort, setSort] = useState<SortKey>("discount");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -101,22 +107,25 @@ export default function CouponBoard({
         </select>
       </div>
 
-      {/* Pet category filter strip — filters the already-loaded list, no server call */}
-      <div className="mt-4 flex flex-wrap gap-2">
-        {PET_CATEGORIES.map((c) => (
-          <button
-            key={c.value}
-            onClick={() => setPetCategory(c.value)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium ${
-              petCategory === c.value
-                ? "bg-brand-600 text-white"
-                : "border bg-white hover:bg-slate-50"
-            }`}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
+      {/* Pet category filter strip — filters the already-loaded list, no server call.
+          Hidden on category pages (lockPetCategory): you are already on that category. */}
+      {!lockPetCategory && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {PET_CATEGORIES.map((c) => (
+            <button
+              key={c.value}
+              onClick={() => setPetCategory(c.value)}
+              className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+                petCategory === c.value
+                  ? "bg-brand-600 text-white"
+                  : "border bg-white hover:bg-slate-50"
+              }`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <p className="mt-5 text-sm text-slate-500">
         {remaining > 0
