@@ -32,7 +32,8 @@ export const metadata: Metadata = {
     description: defaultDescription,
   },
   other: {
-    "fo-verify": "64944693-560e-4e5f-ba42-3561c06ba6af",
+    // Pinterest website claim for pawcoupons.com (DealNest account, 2026-12-01)
+    "p:domain_verify": "8fa5e073f79954d33fbe8b11f0eef8e9",
   },
 };
 
