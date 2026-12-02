@@ -1,9 +1,10 @@
 ---
 title: "How to Save at Chewy in 2026: One Autoship Cart for Food, Pharmacy and Litter"
 description: "Save at Chewy by running one Autoship cart for a multi-pet household: time food, litter and pharmacy refills together, pick between the first-order gift card and the first-Autoship discount, and trial new food risk-free — with live Chewy codes on PawCoupons."
-updatedAt: "2026-11-26"
+updatedAt: "2026-12-02"
 storeSlug: "chewy"
-relatedGuides: ["how-to-save-on-pet-pharmacy","how-to-save-at-petco","black-friday-shopping-tips-2026"]
+relatedGuides: ["how-to-save-at-petco", "how-to-save-on-pet-pharmacy", "dog-and-cat-food-by-age"]
+relatedStores: ["chewy", "petflow", "pet-supplies-plus"]
 relatedCategories: ["food-treats","pharmacy","litter-cleaning"]
 faqs:
   - question: "Should I put everything on Autoship, or just the food?"
