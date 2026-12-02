@@ -1,9 +1,10 @@
 ---
 title: "Senior Pet Care: Helping Your Aging Dog or Cat Stay Comfortable (2026)"
 description: "How to care for a senior dog or cat: vet checkups, joint care, senior diets, mobility aids and home comfort — plus where to save on supplies they need."
-updatedAt: "2026-11-29"
+updatedAt: "2026-12-02"
 petCategory: "pharmacy"
-relatedGuides: ["common-pet-illnesses-by-season", "dog-and-cat-food-by-age", "how-to-save-on-pet-pharmacy"]
+relatedGuides: ["best-dog-joint-supplements-cost-per-day", "dog-and-cat-food-by-age", "common-pet-illnesses-by-season"]
+relatedStores: ["zesty-paws", "pethonesty", "the-farmers-dog", "ollie"]
 relatedCategories: ["pharmacy"]
 faqs:
   - question: "When should I start my pet on joint supplements?"
