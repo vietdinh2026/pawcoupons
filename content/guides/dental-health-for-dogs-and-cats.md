@@ -1,9 +1,10 @@
 ---
 title: "Dental Health for Dogs and Cats: Brushing, Chews and Cleanings (2026)"
 description: "How to keep your dog or cat's teeth healthy: brushing, VOHC-approved chews, vet cleanings and warning signs — plus where to save on dental supplies."
-updatedAt: "2026-11-30"
+updatedAt: "2026-12-02"
 petCategory: "pharmacy"
-relatedGuides: ["senior-pet-care-guide", "common-pet-illnesses-by-season", "how-to-save-on-pet-pharmacy"]
+relatedGuides: ["dog-and-cat-food-by-age", "senior-pet-care-guide"]
+relatedStores: ["chewy", "petco", "petsmart", "zesty-paws"]
 relatedCategories: ["pharmacy"]
 faqs:
   - question: "Can I use a human toothbrush on my dog or cat?"
