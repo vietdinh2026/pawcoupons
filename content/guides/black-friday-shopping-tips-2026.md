@@ -1,8 +1,9 @@
 ---
 title: "Black Friday Pet Shopping Tips 2026: Don't Pay Full Price — Check for a Promo Code First"
 description: "Black Friday 2026 tips for pet supplies: check for a promo code before you pay, stack sale prices with codes and Autoship, watch prescription exclusions, and mind free-shipping thresholds on heavy litter and food — with live codes for Chewy, Petco, PetSmart, BarkBox and more."
-updatedAt: "2026-11-26"
-relatedGuides: ["how-to-save-at-chewy","how-to-save-at-petco","how-to-save-on-pet-pharmacy"]
+updatedAt: "2026-12-02"
+relatedGuides: ["how-to-save-at-chewy", "how-to-save-at-petco", "how-to-save-on-pet-pharmacy"]
+relatedStores: ["chewy", "petco", "petsmart", "barkbox", "bullymake"]
 relatedCategories: ["food-treats","pharmacy","litter-cleaning"]
 faqs:
   - question: "When is Black Friday 2026?"
