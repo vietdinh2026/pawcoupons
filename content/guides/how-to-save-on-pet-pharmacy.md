@@ -1,8 +1,9 @@
 ---
 title: "How to Save on Pet Pharmacy: Flea, Tick & Heartworm Meds Without Overpaying (2026)"
 description: "How to save on pet medication in 2026: compare Chewy Pharmacy, PetCareRx and 1-800-PetMeds, watch Rx exclusions in sitewide codes, use Autoship for chronic meds, and check membership pricing before you buy."
-updatedAt: "2026-11-24"
-relatedGuides: ["how-to-save-at-chewy","black-friday-shopping-tips-2026"]
+updatedAt: "2026-12-02"
+relatedGuides: ["common-pet-illnesses-by-season", "best-dog-joint-supplements-cost-per-day"]
+relatedStores: ["1800petmeds", "petcarerx", "entirelypets", "chewy"]
 relatedCategories: ["pharmacy"]
 faqs:
   - question: "Why doesn't my promo code work on pet medication?"
