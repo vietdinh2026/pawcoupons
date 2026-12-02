@@ -3,7 +3,8 @@ title: "Best Dog Joint Supplements (2026): Cost-Per-Day & Value Comparison"
 description: "Compare the best dog joint supplements by cost per day: Cosequin vs Dasuquin, glucosamine vs green-lipped mussel, plus Autoship deals that cut the price."
 updatedAt: "2026-12-02"
 petCategory: "pharmacy"
-relatedGuides: ["senior-pet-care-guide", "dental-health-for-dogs-and-cats", "how-to-save-on-pet-pharmacy"]
+relatedGuides: ["senior-pet-care-guide", "dog-and-cat-food-by-age"]
+relatedStores: ["zesty-paws", "pethonesty", "chewy", "1800petmeds"]
 relatedCategories: ["pharmacy"]
 faqs:
   - question: "What is the best joint supplement for large dogs cost per day?"
