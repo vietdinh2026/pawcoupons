@@ -8,6 +8,28 @@ import { faqJsonLd } from "@/lib/faq";
 import { getGuide, GUIDES, type Guide } from "@/lib/guides";
 import { getPetCategoryDetail } from "@/lib/types";
 
+/** Display names for stores linked from the Related stores section. */
+const STORE_LABELS: Record<string, string> = {
+  "1800petmeds": "1-800-PetMeds",
+  barkbox: "BarkBox",
+  bullymake: "Bullymake",
+  chewy: "Chewy",
+  entirelypets: "EntirelyPets",
+  hollywoodfeed: "Hollywood Feed",
+  ollie: "Ollie",
+  onlynaturalpet: "Only Natural Pet",
+  "pet-supplies-plus": "Pet Supplies Plus",
+  petcarerx: "PetCareRx",
+  petco: "Petco",
+  petflow: "PetFlow",
+  pethonesty: "PetHonesty",
+  petsmart: "PetSmart",
+  prettylitter: "PrettyLitter",
+  pupbox: "PupBox",
+  "the-farmers-dog": "The Farmer's Dog",
+  "zesty-paws": "Zesty Paws",
+};
+
 /** Markdown rendering for guide bodies, styled to match the site. */
 const markdownComponents: Components = {
   h2: ({ node, ...props }) => (
@@ -134,6 +156,7 @@ export default async function GuidePage({
   const relatedCategories = (guide.relatedCategories ?? [])
     .map((slug) => getPetCategoryDetail(slug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const relatedStores = (guide.relatedStores ?? []).slice(0, 6);
 
   const base = normalizeBaseUrl(process.env.NEXT_PUBLIC_SITE_URL);
   const articleUrl = `${base}/guides/${guide.slug}`;
@@ -216,9 +239,10 @@ export default async function GuidePage({
         />
       </div>
 
-      {(relatedGuides.length > 0 || relatedCategories.length > 0) && (
+      {(relatedGuides.length > 0 || relatedCategories.length > 0 ||
+        relatedStores.length > 0) && (
         <section className="mt-10 max-w-3xl">
-          <h2 className="text-2xl font-extrabold">Related guides & categories</h2>
+          <h2 className="text-2xl font-extrabold">Related guides, stores & categories</h2>
           {relatedGuides.length > 0 && (
             <ul className="mt-4 space-y-3">
               {relatedGuides.map((g) => (
@@ -243,6 +267,19 @@ export default async function GuidePage({
                   className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:border-brand-300"
                 >
                   {c.label} coupons →
+                </Link>
+              ))}
+            </div>
+          )}
+          {relatedStores.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              {relatedStores.map((slug) => (
+                <Link
+                  key={slug}
+                  href={`/stores/${slug}`}
+                  className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:border-brand-300"
+                >
+                  {STORE_LABELS[slug] ?? slug} coupons →
                 </Link>
               ))}
             </div>
