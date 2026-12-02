@@ -6,7 +6,7 @@ import StoreFaq from "@/components/StoreFaq";
 import StoreLogo from "@/components/StoreLogo";
 import { getActiveCoupons, getCouponsForStore, getStoreBySlug } from "@/lib/data";
 import { buildStoreFaq, faqJsonLd } from "@/lib/faq";
-import { getGuideForStore } from "@/lib/guides";
+import { GUIDES, getGuideForStore } from "@/lib/guides";
 
 export const dynamic = "force-dynamic";
 // Never cache Supabase reads: without this, Next.js caches the fetch
@@ -79,6 +79,7 @@ export default async function StoreDetailPage({
   const { coupons, votes } = await getCouponsForStore(store.id);
   const faqs = buildStoreFaq(store, coupons);
   const guide = getGuideForStore(store.slug);
+  const relatedGuides = GUIDES.filter((g) => g.relatedStores && g.relatedStores.includes(store.slug) && g.slug !== guide?.slug).slice(0, 5);
 
   // Related stores: other stores sharing at least one coupon category.
   const myCategories = new Set(coupons.map((c) => c.category));
@@ -212,6 +213,7 @@ export default async function StoreDetailPage({
           </div>
         </section>
       )}
+      {relatedGuides.length > 0 && (<section className="mt-8"><h2 className="text-xl font-extrabold">Related guides</h2><ul className="mt-3 space-y-2">{relatedGuides.map((relatedGuide) => (<li key={relatedGuide.slug}><Link href=`/guides/${relatedGuide.slug}` className="font-medium text-brand-700 hover:underline">{relatedGuide.title}</Link></li>))}</ul></section>)}
     </div>
   );
 }
