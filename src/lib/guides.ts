@@ -31,6 +31,8 @@ export interface Guide {
   relatedGuides?: string[];
   /** Pet category slugs this guide genuinely covers. */
   relatedCategories?: string[];
+  /** Store slugs this guide genuinely relates to (shown as Related stores, max 6). */
+  relatedStores?: string[];
   faqs: FaqItem[];
   /** Full Markdown body (intro + sections). */
   content: string;
@@ -78,6 +80,7 @@ function loadGuide(slug: string): Guide {
     relatedGuides: (data.relatedGuides as string[] | undefined) ?? undefined,
     relatedCategories:
       (data.relatedCategories as string[] | undefined) ?? undefined,
+      relatedStores: (data.relatedStores as string[] | undefined) ?? undefined,
     faqs: (data.faqs as FaqItem[] | undefined) ?? [],
     content: content.trim(),
     intro,
