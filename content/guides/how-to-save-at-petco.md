@@ -1,9 +1,10 @@
 ---
 title: "How to Save at Petco: Autoship, Treats Rewards & First-Order Codes (2026)"
 description: "How to save at Petco in 2026: the first Autoship discount, the free Treats rewards program, Vital Care membership perks, and the current live codes."
-updatedAt: "2026-11-26"
+updatedAt: "2026-12-02"
 storeSlug: "petco"
-relatedGuides: ["black-friday-shopping-tips-2026"]
+relatedGuides: ["how-to-save-at-chewy", "black-friday-shopping-tips-2026", "dental-health-for-dogs-and-cats"]
+relatedStores: ["petco", "petsmart", "pet-supplies-plus", "hollywoodfeed"]
 relatedCategories: ["food-treats","litter-cleaning"]
 faqs:
   - question: "What is the best Petco promo code today?"
