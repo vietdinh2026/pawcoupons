@@ -31,85 +31,60 @@ export interface Guide {
   relatedGuides?: string[];
   /** Pet category slugs this guide genuinely covers. */
   relatedCategories?: string[];
+  /** Store slugs this guide genuinely relates to (shown as Related stores, max 6). */
+  relatedStores?: string[];
   faqs: FaqItem[];
   /** Full Markdown body (intro + sections). */
   content: string;
-  /** Markdown before the first `##` heading — shown above the live codes. */
+  /** Markdown before the first `##` heading (shown above the live codes). */
   intro: string;
-  /** Markdown after the intro — shown below the live codes. */
-  body: string;
+  /** Markdown from the first `##` heading on (shown below the live codes). */
+  rest: string;
 }
 
 const GUIDES_DIR = path.join(process.cwd(), "content", "guides");
 
-function splitContent(content: string): { intro: string; body: string } {
-  const idx = content.search(/\n## /);
-  if (idx === -1) return { intro: content.trim(), body: "" };
+function splitBody(body: string): { intro: string; rest: string } {
+  const lines = body.split("\n");
+  const idx = lines.findIndex((line) => line.startsWith("## "));
+  if (idx === -1) return { intro: body, rest: "" };
   return {
-    intro: content.slice(0, idx).trim(),
-    body: content.slice(idx).trim(),
+    intro: lines.slice(0, idx).join("\n").trim(),
+    rest: lines.slice(idx).join("\n").trim(),
   };
 }
 
-function loadGuide(slug: string): Guide {
-  const filePath = path.join(GUIDES_DIR, `${slug}.md`);
-  const raw = fs.readFileSync(filePath, "utf8");
+export function loadGuide(slug: string): Guide | null {
+  const file = path.join(GUIDES_DIR, `${slug}.md`);
+  if (!fs.existsSync(file)) return null;
+  const raw = fs.readFileSync(file, "utf8");
   const { data, content } = matter(raw);
-
-  const title = data.title as string | undefined;
-  const description = data.description as string | undefined;
-  const updatedAt = data.updatedAt as string | undefined;
-  if (!title || !description || !updatedAt) {
-    throw new Error(
-      `Guide ${slug}.md is missing required frontmatter (title, description, updatedAt).`
-    );
-  }
-
-  const { intro, body } = splitContent(content);
-
+  const { intro, rest } = splitBody(content);
   return {
     slug,
-    title,
-    description,
-    updatedAt,
+    title: (data.title as string | undefined) ?? "",
+    description: (data.description as string | undefined) ?? "",
+    updatedAt: (data.updatedAt as string | undefined) ?? "",
     storeSlug: (data.storeSlug as string | undefined) ?? undefined,
     petCategory: (data.petCategory as string | undefined) ?? undefined,
     image: (data.image as string | undefined) ?? undefined,
     relatedGuides: (data.relatedGuides as string[] | undefined) ?? undefined,
     relatedCategories:
       (data.relatedCategories as string[] | undefined) ?? undefined,
+    relatedStores: (data.relatedStores as string[] | undefined) ?? undefined,
     faqs: (data.faqs as FaqItem[] | undefined) ?? [],
-    content: content.trim(),
+    content,
     intro,
-    body,
+    rest,
   };
 }
 
-function loadAllGuides(): Guide[] {
+export function loadAllGuides(): Guide[] {
   if (!fs.existsSync(GUIDES_DIR)) return [];
   return fs
     .readdirSync(GUIDES_DIR)
-    // Files starting with "_" (e.g. _TEMPLATE.md) are not guides.
-    .filter((file) => file.endsWith(".md") && !file.startsWith("_"))
-    .map((file) => file.replace(/\.md$/, ""))
-    .sort()
-    .map((slug) => loadGuide(slug));
-}
-
-export const GUIDES: Guide[] = loadAllGuides();
-
-export function getSortedGuides(): Guide[] {
-  return [...GUIDES].sort(
-    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-  );
-}
-
-export function getGuide(slug: string): Guide | undefined {
-  const normalized = slug.trim().toLowerCase();
-  return GUIDES.find((g) => g.slug === normalized);
-}
-
-export function getGuideForStore(storeSlug: string): Guide | undefined {
-  const normalized = storeSlug.trim().toLowerCase();
-  return GUIDES.find((g) => g.storeSlug === normalized);
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => loadGuide(file.replace(/\.md$/, "")))
+    .filter((g): g is Guide => g !== null)
+    .sort((a, b) => a.slug.localeCompare(b.slug));
 }
