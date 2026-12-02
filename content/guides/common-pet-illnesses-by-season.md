@@ -1,10 +1,11 @@
 ---
 title: "Common Pet Illnesses by Season: Flea, Tick, Allergies and Winter Joint Care (2026)"
 description: "What to watch for in your dog or cat each season: spring allergies and itchy skin, summer fleas, ticks and heatstroke, autumn parasites, and winter joint pain and dry skin — and when a symptom means a vet visit, not a home remedy."
-updatedAt: "2026-11-26"
+updatedAt: "2026-12-02"
 petCategory: "pharmacy"
 image: "/guides/common-pet-illnesses-by-season.webp"
-relatedGuides: ["how-to-save-on-pet-pharmacy","how-to-save-at-chewy","black-friday-shopping-tips-2026"]
+relatedGuides: ["how-to-save-on-pet-pharmacy", "senior-pet-care-guide", "dog-and-cat-food-by-age"]
+relatedStores: ["1800petmeds", "petcarerx", "entirelypets", "zesty-paws"]
 relatedCategories: ["pharmacy","toys-gear"]
 faqs:
   - question: "Do I need flea prevention in winter too?"
