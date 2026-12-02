@@ -213,7 +213,7 @@ const relatedGuides = GUIDES.filter((g) => g.relatedStores && g.relatedStores.in
           </div>
         </section>
       )}
-      {relatedGuides.length > 0 && (<section className="mt-8"><h2 className="text-xl font-extrabold">Related guides</h2><ul className="mt-3 space-y-2">{relatedGuides.map((relatedGuide) => (<li key={relatedGuide.slug}><Link href=`/guides/${relatedGuide.slug}` className="font-medium text-brand-700 hover:underline">{relatedGuide.title}</Link></li>))}</ul></section>)}
+      {relatedGuides.length > 0 && (<section className="mt-8"><h2 className="text-xl font-extrabold">Related guides</h2><ul className="mt-3 space-y-2">{relatedGuides.map((relatedGuide) => (<li key={relatedGuide.slug}><Link href={`/guides/${relatedGuide.slug}`} className="font-medium text-brand-700 hover:underline">{relatedGuide.title}</Link></li>))}</ul></section>)}
     </div>
   );
 }
