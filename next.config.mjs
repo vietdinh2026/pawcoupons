@@ -1,4 +1,9 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
-
+const nextConfig = {
+  experimental: {
+    outputFileTracingIncludes: {
+      '/sitemap.xml': ['./content/guides/**/*'],
+    },
+  },
+};
 export default nextConfig;
