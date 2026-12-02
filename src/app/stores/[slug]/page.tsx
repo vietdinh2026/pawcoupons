@@ -79,7 +79,7 @@ export default async function StoreDetailPage({
   const { coupons, votes } = await getCouponsForStore(store.id);
   const faqs = buildStoreFaq(store, coupons);
   const guide = getGuideForStore(store.slug);
-  const relatedGuides = GUIDES.filter((g) => g.relatedStores && g.relatedStores.includes(store.slug) && g.slug !== guide?.slug).slice(0, 5);
+const relatedGuides = GUIDES.filter((g) => g.relatedStores && g.relatedStores.includes(store.slug) && g.slug !== (guide ? guide.slug : undefined)).slice(0, 5);
 
   // Related stores: other stores sharing at least one coupon category.
   const myCategories = new Set(coupons.map((c) => c.category));
