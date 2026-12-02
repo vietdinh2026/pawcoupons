@@ -1,10 +1,11 @@
 ---
 title: "Dog & Cat Food by Age: Complete Life-Stage Nutrition Guide"
 description: "Learn what to feed puppies, kittens, adult, and senior dogs and cats—plus a safe 7-day transition schedule and label-reading tips."
-updatedAt: "2026-11-26"
+updatedAt: "2026-12-02"
 petCategory: "food-treats"
 image: "/guides/dog-and-cat-food-by-age.webp"
-relatedGuides: ["how-to-save-at-chewy","how-to-save-on-pet-pharmacy"]
+relatedGuides: ["senior-pet-care-guide", "best-dog-joint-supplements-cost-per-day", "how-to-save-at-chewy"]
+relatedStores: ["the-farmers-dog", "ollie", "onlynaturalpet", "petflow", "chewy"]
 relatedCategories: ["food-treats","pharmacy"]
 faqs:
   - question: "When should I switch my puppy to adult food?"
