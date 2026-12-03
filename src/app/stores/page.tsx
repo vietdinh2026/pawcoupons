@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import LatestGuidesSection from "@/components/LatestGuidesSection";
-import StoreLogo from "@/components/StoreLogo";
+import StoreList from "@/components/StoreList";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import type { Store } from "@/lib/types";
 
@@ -82,30 +81,7 @@ export default async function StoresPage() {
           </p>
         </div>
       ) : (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {stores.map((s) => (
-            <Link
-              key={s.id}
-              href={`/stores/${s.slug}`}
-              className="rounded-2xl border bg-white p-5 transition hover:shadow-md"
-            >
-              <div className="flex items-center gap-3">
-                <StoreLogo name={s.name} websiteUrl={s.website_url} />
-                <h2 className="text-lg font-bold">{s.name}</h2>
-              </div>
-              {s.description && (
-                <p className="mt-3 line-clamp-3 text-sm text-slate-600">
-                  {s.description}
-                </p>
-              )}
-              {s.website_url && (
-                <p className="mt-2 text-xs text-slate-400">
-                  {s.website_url.replace(/^https?:\/\//, "")}
-                </p>
-              )}
-            </Link>
-          ))}
-        </div>
+                <StoreList stores={stores} />
       )}
 
       <LatestGuidesSection className="mt-12" />
