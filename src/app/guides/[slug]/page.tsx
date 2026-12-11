@@ -295,8 +295,31 @@ export default async function GuidePage({
         ·{" "}
         <Link href="/stores" className="font-semibold text-brand-700 underline">
           all stores
-        </Link>
-      </p>
-    </div>
+          </Link>
+        </p>
+      <aside className="mt-8 max-w-3xl rounded-2xl border border-brand-200 bg-brand-50 p-5">
+        <p className="font-bold text-slate-900">
+          Want daily verified promo codes?
+        </p>
+        <p className="mt-1 text-sm leading-relaxed text-slate-700">
+          Follow our Facebook page for flash deals and new coupon drops.
+        </p>
+        <a
+          href="https://www.facebook.com/pawcoupons"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#1877F2] px-4 py-2 text-sm font-semibold text-white hover:bg-[#166FE5]"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 320 512"
+            className="h-4 w-4 fill-current"
+          >
+            <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" />
+          </svg>
+          Follow PawCoupons on Facebook
+        </a>
+      </aside>
+      </div>
   );
 }
