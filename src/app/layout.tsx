@@ -93,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Want daily verified promo codes? Follow our Facebook page for
               flash deals.
             </p>
-            <p className="mt-2 text-white/70">© {new Date().getFullYear()} PawCoupons. All rights reserved.</p> {new Date().getFullYear()} PawCoupons. All rights reserved.</p>
+                                                <p className="mt-2 text-white/70">© {new Date().getFullYear()} PawCoupons. All rights reserved.</p>
           </div>
         </footer>
       </body>
