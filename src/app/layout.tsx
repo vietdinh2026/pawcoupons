@@ -71,6 +71,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/stores" className="hover:text-white">
                 All Stores
               </Link>
+              <a
+                href="https://www.facebook.com/pawcoupons"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                Follow us on Facebook
+              </a>
             </nav>
             <p className="mt-4 text-white/70">
               PawCoupons is a coupon-sharing site. We may earn a commission when you shop
@@ -80,7 +88,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Link>
               .
             </p>
-            <p className="mt-2 text-white/70">© {new Date().getFullYear()} PawCoupons. All rights reserved.</p>
+
+            <p className="mt-2 text-white/70">
+              Want daily verified promo codes? Follow our Facebook page for
+              flash deals.
+            </p>
+            <p className="mt-2 text-white/70">© {new Date().getFullYear()} PawCoupons. All rights reserved.</p> {new Date().getFullYear()} PawCoupons. All rights reserved.</p>
           </div>
         </footer>
       </body>
